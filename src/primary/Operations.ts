@@ -7,7 +7,7 @@ import {
   OperationParams
 } from "@fjell/types";
 import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod, Options } from "../Options";
-import { wrapOperations as wrapAbstractOperations, Operations as AbstractOperations } from "../Operations";
+import { Operations as AbstractOperations, wrapOperations as wrapAbstractOperations } from "../Operations";
 
 import LibLogger from "../logger";
 import { Registry } from "../Registry";

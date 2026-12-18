@@ -172,7 +172,6 @@ describe('upsert', () => {
       expect(updateMethodMock).not.toHaveBeenCalled();
     });
 
-
     test('should retry update when item is deleted concurrently (race condition)', async () => {
       const key = { kt: 'test', pk: randomUUID() } as PriKey<'test'>;
       const testItem = { name: 'newItem', key } as unknown as Item<'test'>;

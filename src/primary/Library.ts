@@ -1,4 +1,4 @@
-import { createLibrary as createAbstractLibrary, Library as AbstractLibrary } from "../Library";
+import { Library as AbstractLibrary, createLibrary as createAbstractLibrary } from "../Library";
 import LibLogger from "../logger";
 import { Operations } from "./Operations";
 import { Operations as AbstractOperations } from "../Operations";
