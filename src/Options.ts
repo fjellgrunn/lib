@@ -146,5 +146,10 @@ export const createOptions = <
   L5 extends string = never
 >(options?: Options<V, S, L1, L2, L3, L4, L5>): Options<V, S, L1, L2, L3, L4, L5> => {
   const defaultOptions = createDefaultOptions<V, S, L1, L2, L3, L4, L5>();
-  return deepmerge(defaultOptions, options ?? {});
+  const merged = deepmerge(defaultOptions, options ?? {});
+  // Schema validators can be class instances; deepmerge strips their prototypes.
+  if (options?.validation) {
+    merged.validation = { ...options.validation };
+  }
+  return merged;
 }
