@@ -9,6 +9,7 @@ import {
   UpsertMethod
 } from "@fjell/types";
 import {
+  abbrevIK,
   executeWithContext,
   OperationContext
 } from "@fjell/core";
@@ -54,6 +55,8 @@ export const wrapUpsertOperation = <
     return executeWithContext(
       async () => {
         let item: V | null = null;
+        let created = false;
+        let attemptedCreate = false;
         try {
           logger.debug('Retrieving item by key', { key });
           item = await ops.get(key);
@@ -67,44 +70,115 @@ export const wrapUpsertOperation = <
 
           if (isNotFound) {
             logger.debug('Item not found, creating new item', { key, errorType: error?.name, errorCode: error?.errorInfo?.code });
-            const createOptions = locations ? { locations } : { key };
+            // CreateOptions is key XOR locations at the type level; backends that need both
+            // (e.g. sequelize contained creates) accept both at runtime.
+            const createOptions = locations
+              ? ({ key, locations } as any)
+              : { key };
+            attemptedCreate = true;
             item = await ops.create(itemProperties, createOptions);
+            created = !!item;
           } else {
             // Re-throw other errors (connection issues, permissions, etc.)
             logger.error('Unexpected error during upsert get operation', {
               component: 'lib',
               operation: 'upsert',
               phase: 'get-existing',
-              key: JSON.stringify(key),
+              key: abbrevIK(key),
               itemType: coordinate.kta[0],
               errorType: error?.constructor?.name || typeof error,
               errorMessage: error?.message,
               errorName: error?.name,
               errorCode: error?.errorInfo?.code,
               suggestion: 'Check database connectivity, permissions, and key validity',
-              coordinate: JSON.stringify(coordinate)
+              coordinate: String(coordinate)
             });
             throw error;
           }
+        }
+
+        // Some backends (e.g. lib-fs) return null on miss instead of throwing NotFoundError
+        if (!item && !attemptedCreate) {
+          logger.debug('Item get returned null, creating new item', { key });
+          const createOptions = locations
+            ? ({ key, locations } as any)
+            : { key };
+          attemptedCreate = true;
+          item = await ops.create(itemProperties, createOptions);
+          created = !!item;
         }
 
         if (!item) {
           logger.error('Failed to retrieve or create item during upsert', {
             component: 'lib',
             operation: 'upsert',
-            key: JSON.stringify(key),
+            key: abbrevIK(key),
             itemType: coordinate.kta[0],
             suggestion: 'This should not happen. Check create operation implementation and error handling.',
-            coordinate: JSON.stringify(coordinate)
+            coordinate: String(coordinate)
           });
-          throw new Error(`Failed to retrieve or create item for upsert with key: ${JSON.stringify(key)}`);
+          throw new Error(`Failed to retrieve or create item for upsert with key: ${abbrevIK(key)}`);
         }
 
-        logger.debug('Updating item', { key: item.key, itemProperties });
-        item = await ops.update(item.key, itemProperties, options);
-        logger.debug('Item updated successfully', { item });
+        // After a successful create, skip redundant update unless replace was requested.
+        // This matches backend-native upsert semantics (create OR update) and avoids
+        // double hook firing / extra race window on the create path.
+        if (created && !options?.replace) {
+          logger.debug('Item created during upsert, skipping redundant update', { key: item.key });
+          return item;
+        }
 
-        return item;
+        // Update with retry for concurrent deletion/modification.
+        // If the item was deleted between our get and update (race condition),
+        // retry by re-creating it. This handles the most common race scenario.
+        const maxRetries = options?.retryCount ?? 0;
+        let retryAttempts = 0;
+        let updateResult: V | null = null;
+
+        while (retryAttempts <= maxRetries) {
+          try {
+            logger.debug('Updating item', { key: item.key, itemProperties, attempt: retryAttempts });
+            updateResult = await ops.update(item.key, itemProperties, options);
+            logger.debug('Item updated successfully', { item: updateResult });
+            break;
+          } catch (updateError: any) {
+            const isNotFoundOnUpdate = updateError instanceof NotFoundError ||
+              updateError?.name === 'NotFoundError' ||
+              updateError?.errorInfo?.code === 'NOT_FOUND';
+
+            if (isNotFoundOnUpdate && retryAttempts < maxRetries) {
+              logger.warning('Item not found during update, retrying upsert (likely concurrent deletion)', {
+                key: abbrevIK(key),
+                attempt: retryAttempts + 1,
+                maxRetries
+              });
+              retryAttempts++;
+              // Re-create the item since it was deleted
+              const createOptions = locations
+                ? ({ key, locations } as any)
+                : { key };
+              item = await ops.create(itemProperties, createOptions);
+              continue;
+            }
+
+            // Re-throw if not NotFoundError or retries exhausted
+            logger.error('Update failed during upsert', {
+              component: 'lib',
+              operation: 'upsert',
+              phase: 'update',
+              key: abbrevIK(key),
+              itemType: coordinate.kta[0],
+              errorType: updateError?.constructor?.name || typeof updateError,
+              errorMessage: updateError?.message,
+              retryAttempts,
+              maxRetries,
+              coordinate: String(coordinate)
+            });
+            throw updateError;
+          }
+        }
+
+        return updateResult!;
       },
       context
     );

@@ -1,7 +1,7 @@
 {
   "name": "@fjell/lib",
   "description": "Server-side Library for Fjell",
-  "version": "4.4.91",
+  "version": "4.4.92",
   "keywords": [
     "library",
     "persistence",
@@ -31,18 +31,18 @@
     "clean": "rm -rf dist",
     "test": "npm run lint && vitest run --coverage",
     "precommit": "npm run clean && npm run lint && npm run build && npm run test",
-    "prepublishOnly": "npm run clean && npm run build",
+    "prepublishOnly": "npm run clean && npm run build && node scripts/verify-artifacts.mjs",
     "docs:dev": "cd docs && npm run dev",
     "docs:build": "cd docs && npm run build",
     "docs:preview": "cd docs && npm run preview",
     "docs:test": "cd docs && npm run test"
   },
   "dependencies": {
-    "@fjell/core": "^4.4.80",
-    "@fjell/logging": "^4.4.73",
-    "@fjell/registry": "^4.4.87",
-    "@fjell/types": "^4.4.10",
-    "@fjell/validation": "^4.4.7",
+    "@fjell/core": "^4.4.82",
+    "@fjell/logging": "^4.4.75",
+    "@fjell/registry": "^4.4.89",
+    "@fjell/types": "^4.4.11",
+    "@fjell/validation": "^4.4.8",
     "deepmerge": "^4.3.1"
   },
   "devDependencies": {
@@ -55,15 +55,14 @@
     "@types/node": "^24.13.3",
     "@typescript-eslint/eslint-plugin": "^8.63.0",
     "@typescript-eslint/parser": "^8.63.0",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "4.1.12",
     "concurrently": "^9.2.3",
     "esbuild": "0.28.1",
     "eslint": "^9.39.4",
-    "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "tsc-alias": "^1.9.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.10",
+    "vitest": "4.1.12",
     "zod": "^4.4.3"
   },
   "repository": {

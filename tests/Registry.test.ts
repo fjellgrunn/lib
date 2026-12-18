@@ -134,8 +134,8 @@ describe('LibRegistry', () => {
       expect(registry.get(['testLib'])).toBe(lib);
     });
 
-    it('should return undefined for unregistered library', () => {
-      expect(() => registry.get(['unknownLib'])).toThrow('Instance not found for key path: unknownLib, Missing key: unknownLib');
+    it('should return null for an unregistered library', () => {
+      expect(registry.get(['unknownLib'])).toBeNull();
     });
 
     it('should register and retrieve library with multi-element key array', () => {
@@ -144,10 +144,10 @@ describe('LibRegistry', () => {
       expect(registry.get(['test', 'nested', 'lib'])).toBe(lib);
     });
 
-    it('should return undefined when partial key array match', () => {
+    it('should return null when a key array only partially matches', () => {
       const lib = createMockInstance(['test', 'nested', 'lib'], registry);
       registry.register(['test', 'nested', 'lib'], lib);
-      expect(() => registry.get(['test', 'nested'])).toThrow('Instance not found for key path: test.nested, Missing key: nested');
+      expect(registry.get(['test', 'nested'])).toBeNull();
     });
 
     it('should handle multiple libraries with different key arrays', () => {
@@ -197,9 +197,8 @@ describe('LibRegistry', () => {
       expect(registry.get(['nation'])).toBe(lib2);
     });
 
-    it('should handle empty key arrays gracefully', () => {
-      // Empty key arrays return undefined rather than throwing
-      expect(() => registry.get([])).not.toThrow();
+    it('should reject empty key arrays', () => {
+      expect(() => registry.get([] as any)).toThrow('KTA must contain at least one key type');
     });
 
     it('should handle registration with empty options', () => {
