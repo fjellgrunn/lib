@@ -1,7 +1,7 @@
 {
   "name": "@fjell/lib",
   "description": "Server-side Library for Fjell",
-  "version": "4.4.90",
+  "version": "4.4.91",
   "keywords": [
     "library",
     "persistence",
