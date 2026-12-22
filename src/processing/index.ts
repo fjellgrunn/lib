@@ -1,4 +1,4 @@
-export * from './OperationContext';
-export * from './AggregationBuilder';
-export * from './ReferenceBuilder';
+export * from './OperationContext.js';
+export * from './AggregationBuilder.js';
+export * from './ReferenceBuilder.js';
 

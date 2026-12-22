@@ -14,10 +14,10 @@ import {
   OperationContext
 } from "@fjell/core";
 
-import LibLogger from "../logger";
-import { NotFoundError } from "../errors";
-import { Operations } from "../Operations";
-import { Registry } from "../Registry";
+import LibLogger from "../logger.js";
+import { NotFoundError } from "../errors.js";
+import { Operations } from "../Operations.js";
+import { Registry } from "../Registry.js";
 
 const logger = LibLogger.get('ops', 'upsert');
 

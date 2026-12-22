@@ -6,12 +6,12 @@ import {
   Item,
   OperationParams
 } from "@fjell/types";
-import { wrapOperations as wrapAbstractOperations } from "../Operations";
-import { Registry } from "../Registry";
-import { Options } from "./Options";
-import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod } from "../Options";
+import { wrapOperations as wrapAbstractOperations } from "../Operations.js";
+import { Registry } from "../Registry.js";
+import { Options } from "./Options.js";
+import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod } from "../Options.js";
 
-import logger from "../logger";
+import logger from "../logger.js";
 
 /**
  * Contained Operations interface - extends core ContainedOperations and adds lib-specific properties

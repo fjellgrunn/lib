@@ -12,23 +12,23 @@ import {
 } from "@fjell/types";
 import { isComKey, isPriKey } from "@fjell/core";
 
-import { wrapAllOperation } from "./ops/all";
-import { wrapCreateOperation } from "./ops/create";
-import { wrapFindOperation } from "./ops/find";
-import { wrapFindOneOperation } from "./ops/findOne";
-import { wrapGetOperation } from "./ops/get";
-import { wrapOneOperation } from "./ops/one";
-import { wrapRemoveOperation } from "./ops/remove";
-import { wrapUpdateOperation } from "./ops/update";
-import { wrapUpsertOperation } from "./ops/upsert";
-import { wrapActionOperation } from "./ops/action";
-import { wrapFacetOperation } from "./ops/facet";
-import { wrapAllActionOperation } from "./ops/allAction";
-import { wrapAllFacetOperation } from "./ops/allFacet";
+import { wrapAllOperation } from "./ops/all.js";
+import { wrapCreateOperation } from "./ops/create.js";
+import { wrapFindOperation } from "./ops/find.js";
+import { wrapFindOneOperation } from "./ops/findOne.js";
+import { wrapGetOperation } from "./ops/get.js";
+import { wrapOneOperation } from "./ops/one.js";
+import { wrapRemoveOperation } from "./ops/remove.js";
+import { wrapUpdateOperation } from "./ops/update.js";
+import { wrapUpsertOperation } from "./ops/upsert.js";
+import { wrapActionOperation } from "./ops/action.js";
+import { wrapFacetOperation } from "./ops/facet.js";
+import { wrapAllActionOperation } from "./ops/allAction.js";
+import { wrapAllFacetOperation } from "./ops/allFacet.js";
 
-import LibLogger from './logger';
-import { Registry } from "./Registry";
-import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod, Options } from "./Options";
+import LibLogger from './logger.js';
+import { Registry } from "./Registry.js";
+import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod, Options } from "./Options.js";
 
 const logger = LibLogger.get('Operations');
 

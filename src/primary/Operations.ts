@@ -6,11 +6,11 @@ import {
   Item,
   OperationParams
 } from "@fjell/types";
-import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod, Options } from "../Options";
-import { Operations as AbstractOperations, wrapOperations as wrapAbstractOperations } from "../Operations";
+import { ActionMethod, AllActionMethod, AllFacetMethod, FacetMethod, FinderMethod, Options } from "../Options.js";
+import { Operations as AbstractOperations, wrapOperations as wrapAbstractOperations } from "../Operations.js";
 
-import LibLogger from "../logger";
-import { Registry } from "../Registry";
+import LibLogger from "../logger.js";
+import { Registry } from "../Registry.js";
 
 const logger = LibLogger.get("primary", "Operations");
 

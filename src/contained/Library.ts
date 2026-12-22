@@ -1,8 +1,8 @@
-import { Library as AbstractLibrary, createLibrary as createAbstractLibrary } from "../Library";
-import { Operations } from "./Operations";
-import { Registry } from "../Registry";
+import { Library as AbstractLibrary, createLibrary as createAbstractLibrary } from "../Library.js";
+import { Operations } from "./Operations.js";
+import { Registry } from "../Registry.js";
 import { Coordinate, Item } from "@fjell/types";
-import { Options } from "./Options";
+import { Options } from "./Options.js";
 
 export interface Library<
   V extends Item<S, L1, L2, L3, L4, L5>,

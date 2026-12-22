@@ -9,9 +9,9 @@ import {
   OperationContext,
   ValidationError
 } from "@fjell/core";
-import { Operations } from "../Operations";
-import { Options } from "../Options";
-import LibLogger from "../logger";
+import { Operations } from "../Operations.js";
+import { Options } from "../Options.js";
+import LibLogger from "../logger.js";
 
 const logger = LibLogger.get("library", "ops", "allAction");
 

@@ -10,8 +10,8 @@ import {
 import { ComKey, Item, PriKey } from "@fjell/types";
 import type { SchemaValidator } from "@fjell/validation";
 import deepmerge from "deepmerge";
-import LibLogger from "./logger";
-import { AggregationDefinition, ReferenceDefinition } from "./processing";
+import LibLogger from "./logger.js";
+import { AggregationDefinition, ReferenceDefinition } from "./processing/index.js";
 
 const logger = LibLogger.get("Options");
 
