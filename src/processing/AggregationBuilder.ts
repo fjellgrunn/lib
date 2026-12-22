@@ -1,8 +1,8 @@
 import { ComKey, Item, LocKey, LocKeyArray } from "@fjell/types";
 import { ikToLKA, isComKey } from "@fjell/core";
-import type { Registry } from "../Registry";
-import { contextManager, createOperationContext, OperationContext, serializeKey } from "./OperationContext";
-import LibLogger from "../logger";
+import type { Registry } from "../Registry.js";
+import { contextManager, createOperationContext, OperationContext, serializeKey } from "./OperationContext.js";
+import LibLogger from "../logger.js";
 
 const logger = LibLogger.get('lib', 'processing', 'AggregationBuilder');
 

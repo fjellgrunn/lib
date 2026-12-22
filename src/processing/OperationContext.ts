@@ -1,6 +1,6 @@
 import { ComKey, Item, PriKey } from "@fjell/types";
 import { AsyncLocalStorage } from "async_hooks";
-import logger from "../logger";
+import logger from "../logger.js";
 
 export type ItemKey = PriKey<any> | ComKey<any, any, any, any, any, any>;
 

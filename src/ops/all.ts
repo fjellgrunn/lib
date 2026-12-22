@@ -14,10 +14,10 @@ import {
 } from "@fjell/core";
 import { validateLocations } from "@fjell/validation";
 
-import { Options } from "../Options";
-import LibLogger from "../logger";
-import { Operations } from "../Operations";
-import { Registry } from "../Registry";
+import { Options } from "../Options.js";
+import LibLogger from "../logger.js";
+import { Operations } from "../Operations.js";
+import { Registry } from "../Registry.js";
 
 const logger = LibLogger.get("library", "ops", "all");
 

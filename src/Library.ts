@@ -1,8 +1,8 @@
-import LibLogger from "./logger";
+import LibLogger from "./logger.js";
 import { Coordinate, Item } from "@fjell/types";
 import { Instance as BaseInstance, createInstance as createBaseInstance, Registry } from "@fjell/registry";
-import { Operations } from "./Operations";
-import { Options } from "./Options";
+import { Operations } from "./Operations.js";
+import { Options } from "./Options.js";
 
 const logger = LibLogger.get("Library");
 

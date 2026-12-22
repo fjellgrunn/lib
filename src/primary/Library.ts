@@ -1,11 +1,11 @@
-import { Library as AbstractLibrary, createLibrary as createAbstractLibrary } from "../Library";
-import LibLogger from "../logger";
-import { Operations } from "./Operations";
-import { Operations as AbstractOperations } from "../Operations";
+import { Library as AbstractLibrary, createLibrary as createAbstractLibrary } from "../Library.js";
+import LibLogger from "../logger.js";
+import { Operations } from "./Operations.js";
+import { Operations as AbstractOperations } from "../Operations.js";
 import { Coordinate, Item } from "@fjell/types";
 import { Registry } from "@fjell/registry";
-import { Options } from "./Options";
-import { Options as AbstractOptions } from "../Options";
+import { Options } from "./Options.js";
+import { Options as AbstractOptions } from "../Options.js";
 
 const logger = LibLogger.get("primary", "Instance");
 

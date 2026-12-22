@@ -1,5 +1,5 @@
 import { ActionMethod, ComKey, CreateOptions, Item, PriKey } from "@fjell/types";
-import { Options as AbstractOptions, FinderParams } from "../Options";
+import { Options as AbstractOptions, FinderParams } from "../Options.js";
 
 export interface Options<
   V extends Item<S>,

@@ -11,11 +11,11 @@ import {
   OperationContext
 } from "@fjell/core";
 
-import { Options } from "../Options";
-import { HookError, UpdateError, UpdateValidationError } from "../errors";
-import LibLogger from '../logger';
-import { Operations } from "../Operations";
-import { Registry } from "../Registry";
+import { Options } from "../Options.js";
+import { HookError, UpdateError, UpdateValidationError } from "../errors.js";
+import LibLogger from '../logger.js';
+import { Operations } from "../Operations.js";
+import { Registry } from "../Registry.js";
 import { validateSchema } from "@fjell/validation";
 
 const logger = LibLogger.get('library', 'ops', 'update');

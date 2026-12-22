@@ -13,11 +13,11 @@ import {
 } from "@fjell/core";
 import { validateKey, validateLocations, validateSchema } from "@fjell/validation";
 
-import { Options } from "../Options";
-import { CreateValidationError, HookError } from "../errors";
-import LibLogger from "../logger";
-import { Operations } from "../Operations";
-import { Registry } from "../Registry";
+import { Options } from "../Options.js";
+import { CreateValidationError, HookError } from "../errors.js";
+import LibLogger from "../logger.js";
+import { Operations } from "../Operations.js";
+import { Registry } from "../Registry.js";
 
 const logger = LibLogger.get("library", "ops", "create");
 

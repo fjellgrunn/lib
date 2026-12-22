@@ -1,5 +1,5 @@
-import type { Registry } from "../Registry";
-import { OperationContext } from "./OperationContext";
+import type { Registry } from "../Registry.js";
+import { OperationContext } from "./OperationContext.js";
 
 /**
  * Base definition for a reference relationship.

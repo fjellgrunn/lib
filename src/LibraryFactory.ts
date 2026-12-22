@@ -1,9 +1,9 @@
 import { Coordinate, Item } from "@fjell/types";
-import { Operations } from "./Operations";
-import { Options } from "./Options";
+import { Operations } from "./Operations.js";
+import { Options } from "./Options.js";
 import { InstanceFactory as BaseInstanceFactory, Registry, RegistryHub } from "@fjell/registry";
-import { createLibrary, Library } from "./Library";
-import LibLogger from "./logger";
+import { createLibrary, Library } from "./Library.js";
+import LibLogger from "./logger.js";
 
 const logger = LibLogger.get("InstanceFactory");
 

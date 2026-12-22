@@ -1,7 +1,7 @@
 import { AffectedKeys, Item } from "@fjell/types";
-import { ImplementationOperations } from "./ImplementationOperations";
-import { Operations } from "./Operations";
-import { Options } from "./Options";
+import { ImplementationOperations } from "./ImplementationOperations.js";
+import { Operations } from "./Operations.js";
+import { Options } from "./Options.js";
 
 /**
  * wrapImplementationOperations
