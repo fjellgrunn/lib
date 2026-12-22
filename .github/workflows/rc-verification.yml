@@ -24,6 +24,7 @@ jobs:
             expected=$(node -p 'require("./.github/stable-artifact.json")[require("./package.json").version] || ""')
             [[ "$expected" =~ ^[a-f0-9]{128}$ ]]
             npm ci
+            npm audit --audit-level=high
             channel=latest
           else
             [[ "$version" =~ ^5\.0\.0-rc\.[0-9]+$ ]]
