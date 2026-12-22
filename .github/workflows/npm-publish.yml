@@ -65,6 +65,7 @@ jobs:
           npm run build
           npm test
           if [[ "$CHANNEL" == latest ]]; then
+            npm audit --audit-level=high
             npm run prepublishOnly --if-present
             node .github/scripts/check-stable-release.mjs
           fi
