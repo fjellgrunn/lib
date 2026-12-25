@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "lib",
+  "title": "Domain library",
+  "role": "lib",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/lib",
+    "channel": "npm",
+    "version": "5.0.4",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.",
+    "skip": "A pure projection over an already authorized record can stay a function.",
+    "boundary": "A post-write failure can occur after persistence. Decide how the caller reconciles that state before attempting another mutation."
+  },
+  "integration": {
+    "surface": [
+      "createOperationContext",
+      "contextManager"
+    ],
+    "approach": "Use a fresh operation context for each request and run concurrent test promises. Inspect each in-progress set before marking the operation complete. Add a separate check for policy around the storage call.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Put a policy on a write. Use one permitted amount change and one request outside the writable scope. Count calls below the policy.",
+    "accept": "The permitted request reaches storage once and the result has the original full address.",
+    "reject": "Deny an otherwise well-formed request. No write or success notification may escape. Overlap requests for A and B to expose shared context.",
+    "report": "Report ordering, storage-call counts and the authoritative value after each attempt."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/lib",
+    "revision": "cb6a7859b0146862c32c0b1639798c24035e8fd5",
+    "referenceVersion": "5.0.3",
+    "path": "tests/processing/OperationContext.test.ts",
+    "sha256": "dafb017b35f2ba4d2a036f8c74e819e8bc89b15dd91e81d3ce07e3053f4e0906",
+    "url": "https://github.com/fjellgrunn/lib/blob/cb6a7859b0146862c32c0b1639798c24035e8fd5/tests/processing/OperationContext.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/processing/OperationContext.test.ts"
+    ]
+  },
+  "related": [
+    "registry",
+    "lib-sequelize",
+    "lib-fs"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
