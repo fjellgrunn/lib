@@ -36,22 +36,11 @@ export const wrapActionOperation = <
     actionKey: string,
     actionParams?: Record<string, any>
   ) => {
-    logger.debug('Action operation started', { key, actionKey, actionParams });
+    logger.debug('Action operation started');
 
     if (!actions?.[actionKey]) {
       const availableActions = actions ? Object.keys(actions) : [];
-      logger.error('Action not found', {
-        component: 'lib',
-        operation: 'action',
-        requestedAction: actionKey,
-        availableActions,
-        key: JSON.stringify(key),
-        itemType: coordinate.kta[0],
-        suggestion: availableActions.length > 0
-          ? `Use one of the available actions: ${availableActions.join(', ')}`
-          : 'Define actions in your library configuration',
-        coordinate: JSON.stringify(coordinate)
-      });
+      logger.error('Action not found');
       throw new ValidationError(
         `Action "${actionKey}" not found`,
         availableActions,
@@ -75,64 +64,17 @@ export const wrapActionOperation = <
           const actionMethod = actions[actionKey];
           const item = await toWrap.get(key);
           if (!item) {
-            logger.error('Item not found for action', {
-              component: 'lib',
-              operation: 'action',
-              action: actionKey,
-              key: JSON.stringify(key),
-              itemType: coordinate.kta[0],
-              suggestion: 'Verify the item exists before calling actions. Check if the key is correct or if the item was deleted.',
-              coordinate: JSON.stringify(coordinate)
-            });
+            logger.error('Item not found for action');
             throw new Error(`Item not found for action "${actionKey}" with key: ${JSON.stringify(key)}`);
           }
           const result = await actionMethod(item, actionParams || {});
-          logger.debug('Action operation completed', { actionKey, result });
+          logger.debug('Action operation completed');
           return result;
         },
         context
       );
     } catch (error: any) {
-      // Extract error details for better logging
-      const errorDetails: Record<string, any> = {
-        operation: 'action',
-        actionKey,
-        coordinate: coordinate.kta,
-        key: JSON.stringify(key)
-      };
-
-      // Add standard error properties
-      if (typeof error.message === 'string') {
-        errorDetails.message = error.message;
-      }
-      if (typeof error.name === 'string') {
-        errorDetails.name = error.name;
-      }
-      if (typeof error.code === 'string' || typeof error.code === 'number') {
-        errorDetails.code = error.code;
-      }
-      if (typeof error.stack === 'string') {
-        errorDetails.stack = error.stack;
-      }
-
-      // Add database-specific properties
-      if (typeof error.constraint === 'string') {
-        errorDetails.constraint = error.constraint;
-      }
-      if (typeof error.detail === 'string') {
-        errorDetails.detail = error.detail;
-      }
-
-      // Add Sequelize validation errors
-      if (error.errors && Array.isArray(error.errors)) {
-        errorDetails.validationErrors = error.errors.map((e: any) => ({
-          message: e.message,
-          type: e.type,
-          path: e.path
-        }));
-      }
-
-      logger.error(`Action "${actionKey}" failed`, errorDetails);
+      logger.error('Action failed');
       throw error;
     }
   };

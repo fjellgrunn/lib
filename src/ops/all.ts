@@ -45,7 +45,7 @@ export const wrapAllOperation = <
     allOptions?: AllOptions
   ): Promise<AllOperationResult<V>> => {
     const locs = locations ?? [];
-    logger.debug("all", { query, locations: locs, options: allOptions });
+    logger.debug("all");
 
     // Validate locations
     if (locs.length > 0) {

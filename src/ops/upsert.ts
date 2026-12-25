@@ -42,7 +42,7 @@ export const wrapUpsertOperation = <
     locations?: LocKeyArray<L1, L2, L3, L4, L5>,
     options?: UpdateOptions
   ): Promise<V> => {
-    logger.debug('upsert', { key, itemProperties });
+    logger.debug('upsert');
 
     const context: OperationContext = {
       itemType: coordinate.kta[0],
@@ -58,7 +58,7 @@ export const wrapUpsertOperation = <
         let created = false;
         let attemptedCreate = false;
         try {
-          logger.debug('Retrieving item by key', { key });
+          logger.debug('Retrieving item by key');
           item = await ops.get(key);
         } catch (error: any) {
           // Check if this is a NotFoundError (preserved by core wrapper)
@@ -69,7 +69,7 @@ export const wrapUpsertOperation = <
             error?.errorInfo?.code === 'NOT_FOUND';
 
           if (isNotFound) {
-            logger.debug('Item not found, creating new item', { key, errorType: error?.name, errorCode: error?.errorInfo?.code });
+            logger.debug('Item not found, creating new item');
             // CreateOptions is key XOR locations at the type level; backends that need both
             // (e.g. sequelize contained creates) accept both at runtime.
             const createOptions = locations
@@ -80,26 +80,14 @@ export const wrapUpsertOperation = <
             created = !!item;
           } else {
             // Re-throw other errors (connection issues, permissions, etc.)
-            logger.error('Unexpected error during upsert get operation', {
-              component: 'lib',
-              operation: 'upsert',
-              phase: 'get-existing',
-              key: abbrevIK(key),
-              itemType: coordinate.kta[0],
-              errorType: error?.constructor?.name || typeof error,
-              errorMessage: error?.message,
-              errorName: error?.name,
-              errorCode: error?.errorInfo?.code,
-              suggestion: 'Check database connectivity, permissions, and key validity',
-              coordinate: String(coordinate)
-            });
+            logger.error('Unexpected error during upsert get operation');
             throw error;
           }
         }
 
         // Some backends (e.g. lib-fs) return null on miss instead of throwing NotFoundError
         if (!item && !attemptedCreate) {
-          logger.debug('Item get returned null, creating new item', { key });
+          logger.debug('Item get returned null, creating new item');
           const createOptions = locations
             ? ({ key, locations } as any)
             : { key };
@@ -109,14 +97,7 @@ export const wrapUpsertOperation = <
         }
 
         if (!item) {
-          logger.error('Failed to retrieve or create item during upsert', {
-            component: 'lib',
-            operation: 'upsert',
-            key: abbrevIK(key),
-            itemType: coordinate.kta[0],
-            suggestion: 'This should not happen. Check create operation implementation and error handling.',
-            coordinate: String(coordinate)
-          });
+          logger.error('Failed to retrieve or create item during upsert');
           throw new Error(`Failed to retrieve or create item for upsert with key: ${abbrevIK(key)}`);
         }
 
@@ -124,7 +105,7 @@ export const wrapUpsertOperation = <
         // This matches backend-native upsert semantics (create OR update) and avoids
         // double hook firing / extra race window on the create path.
         if (created && !options?.replace) {
-          logger.debug('Item created during upsert, skipping redundant update', { key: item.key });
+          logger.debug('Item created during upsert, skipping redundant update');
           return item;
         }
 
@@ -137,9 +118,9 @@ export const wrapUpsertOperation = <
 
         while (retryAttempts <= maxRetries) {
           try {
-            logger.debug('Updating item', { key: item.key, itemProperties, attempt: retryAttempts });
+            logger.debug('Updating item');
             updateResult = await ops.update(item.key, itemProperties, options);
-            logger.debug('Item updated successfully', { item: updateResult });
+            logger.debug('Item updated successfully');
             break;
           } catch (updateError: any) {
             const isNotFoundOnUpdate = updateError instanceof NotFoundError ||
@@ -147,11 +128,7 @@ export const wrapUpsertOperation = <
               updateError?.errorInfo?.code === 'NOT_FOUND';
 
             if (isNotFoundOnUpdate && retryAttempts < maxRetries) {
-              logger.warning('Item not found during update, retrying upsert (likely concurrent deletion)', {
-                key: abbrevIK(key),
-                attempt: retryAttempts + 1,
-                maxRetries
-              });
+              logger.warning('Item not found during update, retrying upsert (likely concurrent deletion)');
               retryAttempts++;
               // Re-create the item since it was deleted
               const createOptions = locations
@@ -162,18 +139,7 @@ export const wrapUpsertOperation = <
             }
 
             // Re-throw if not NotFoundError or retries exhausted
-            logger.error('Update failed during upsert', {
-              component: 'lib',
-              operation: 'upsert',
-              phase: 'update',
-              key: abbrevIK(key),
-              itemType: coordinate.kta[0],
-              errorType: updateError?.constructor?.name || typeof updateError,
-              errorMessage: updateError?.message,
-              retryAttempts,
-              maxRetries,
-              coordinate: String(coordinate)
-            });
+            logger.error('Update failed during upsert');
             throw updateError;
           }
         }

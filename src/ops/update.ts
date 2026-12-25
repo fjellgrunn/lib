@@ -42,26 +42,16 @@ export const wrapUpdateOperation = <
     updateOptions?: UpdateOptions
   ): Promise<V> => {
     try {
-      logger.debug('update', { key, item, updateOptions });
+      logger.debug('update');
 
       // Fetch original item if onChange hook is present
       let originalItem: V | null | undefined;
       if (options?.hooks?.onChange) {
         try {
           originalItem = await toWrap.get(key);
-        } catch (error: any) {
+        } catch {
           // Log warning but don't fail the update if we can't fetch the original
-          logger.warning('Failed to fetch original item for onChange hook', {
-            component: 'lib',
-            operation: 'update',
-            phase: 'fetch-for-onChange',
-            key: JSON.stringify(key),
-            itemType: coordinate.kta[0],
-            errorType: error?.constructor?.name || typeof error,
-            errorMessage: error?.message,
-            note: 'Update will continue without onChange hook',
-            coordinate: JSON.stringify(coordinate)
-          });
+          logger.warning('Failed to fetch original item for onChange hook');
         }
       }
 
@@ -111,7 +101,7 @@ export const wrapUpdateOperation = <
         }
       }
 
-      logger.debug("Update operation completed successfully", { updatedItem });
+      logger.debug("Update operation completed successfully");
       return updatedItem;
     } catch (error) {
       // If it is a UpdateValidationError, throw it directly

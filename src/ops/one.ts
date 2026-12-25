@@ -40,7 +40,7 @@ export const wrapOneOperation = <
     locations?: LocKeyArray<L1, L2, L3, L4, L5> | []
   ): Promise<V | null> => {
     const locs = locations ?? [];
-    logger.debug('one', { query, locations: locs });
+    logger.debug('one');
 
     const context: OperationContext = {
       itemType: coordinate.kta[0],

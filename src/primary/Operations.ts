@@ -39,7 +39,7 @@ export const wrapOperations = <
   registry: Registry,
 
 ): Operations<V, S> => {
-  logger.debug("wrapOperations", { toWrap, options, coordinate, registry });
+  logger.debug("wrapOperations");
   // Primary types use 2 type params (V, S) while abstract uses 7 (V, S, L1-L5 defaulting to never).
   // Cast through the 7-param form with never defaults to bridge the parametricity gap safely.
   const operations = wrapAbstractOperations(

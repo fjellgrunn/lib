@@ -39,7 +39,7 @@ export const wrapRemoveOperation = <
     key: PriKey<S> | ComKey<S, L1, L2, L3, L4, L5>
   ): Promise<V | void> => {
     try {
-      logger.debug('remove', { key });
+      logger.debug('remove');
 
       await runPreRemoveHook(key);
 
@@ -59,13 +59,13 @@ export const wrapRemoveOperation = <
       );
 
       if (!item) {
-        logger.error('Remove operation failed - no item returned', { key });
+        logger.error('Remove operation failed - no item returned');
         throw new RemoveError({ key }, coordinate);
       }
 
       await runPostRemoveHook(item);
 
-      logger.debug("Remove operation completed successfully", { item });
+      logger.debug("Remove operation completed successfully");
       return item;
     } catch (error) {
       // Wrap all errors in a generic Error with the lib error as cause

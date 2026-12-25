@@ -138,11 +138,7 @@ describe('wrapAllFacetOperation', () => {
 
       await wrappedAllFacet(facetKey, facetParams, locations);
 
-      expect(mockLoggerDebug).toHaveBeenCalledWith('AllFacet operation started', {
-        allFacetKey: facetKey,
-        allFacetParams: facetParams,
-        locations: locations,
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('AllFacet operation started');
     });
 
     it('should handle complex facet parameters including arrays and dates', async () => {
@@ -163,11 +159,7 @@ describe('wrapAllFacetOperation', () => {
        
       expect(mockFacetMethod).toHaveBeenCalledWith(facetParams, []);
       expect(result).toBe(expectedResult);
-      expect(mockLoggerDebug).toHaveBeenCalledWith('AllFacet operation started', {
-        allFacetKey: facetKey,
-        allFacetParams: facetParams,
-        locations: [],
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('AllFacet operation started');
     });
 
     it('should propagate errors from the facet method', async () => {
@@ -195,11 +187,7 @@ describe('wrapAllFacetOperation', () => {
         // Expected to throw
       }
 
-      expect(mockLoggerDebug).toHaveBeenCalledWith('AllFacet operation started', {
-        allFacetKey: facetKey,
-        allFacetParams: facetParams,
-        locations: [],
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('AllFacet operation started');
     });
 
     it('should throw error when allFacet is not found in definition', async () => {

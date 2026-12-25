@@ -47,7 +47,7 @@ export const createLibrary = <
     operations: Operations<V, S, L1, L2, L3, L4, L5>,
     options?: Options<V, S, L1, L2, L3, L4, L5>
   ): Library<V, S, L1, L2, L3, L4, L5> => {
-  logger.debug("createLibrary", { coordinate, operations, registry, options });
+  logger.debug("createLibrary");
   const baseInstance = createBaseInstance(registry, coordinate);
   return { ...baseInstance, operations, options: options || {} };
 }

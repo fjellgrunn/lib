@@ -37,7 +37,7 @@ export const wrapGetOperation = <
   const get = async (
     key: PriKey<S> | ComKey<S, L1, L2, L3, L4, L5>
   ): Promise<V | null> => {
-    logger.debug('get', { key });
+    logger.debug('get');
 
     // Validate key structure
     validateKey(key, coordinate, 'get');

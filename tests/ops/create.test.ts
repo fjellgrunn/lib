@@ -185,6 +185,8 @@ describe('getCreateOperation', () => {
 
     test('should wrap preCreate hook errors with HookError', async () => {
       const item: Partial<TestItem> = { name: 'test1' };
+      const { default: logger } = await import('../../src/logger');
+      vi.mocked(logger.error).mockClear();
       const hookError = new Error('Hook failed');
       const preCreateHook = vi.fn().mockRejectedValue(hookError);
 
@@ -200,6 +202,9 @@ describe('getCreateOperation', () => {
       } catch (error: any) {
         expect(error.cause).toBeInstanceOf(HookError);
         expect(error.message).toContain('Error in preCreate');
+        expect(error.cause.cause).toBe(hookError);
+        expect(vi.mocked(logger.error).mock.calls).toEqual([['preCreate hook failed'], ['Create operation failed']]);
+        expect(mockOperations.create).not.toHaveBeenCalled();
       }
     });
 
@@ -584,5 +589,44 @@ describe('getCreateOperation', () => {
       expect(typeof result.name).toBe('string');
       expect(result.key).toBeDefined();
     });
+  });
+});
+
+describe('creation diagnostics', () => {
+  const failure = Object.assign(new Error('private-directory-sentinel'), { code: 'EEXIST' });
+
+  async function rejectCreate(item: Partial<TestItem>) {
+    const create = vi.fn().mockRejectedValue(failure);
+    const operations = { create } as unknown as Operations<TestItem, 'test', 'loc1', 'loc2'>;
+    const options = createOptions<TestItem, 'test', 'loc1', 'loc2'>();
+    const coordinate = createCoordinate(['test', 'loc1', 'loc2'], ['scope1']);
+    const wrapped = wrapCreateOperation(operations, options, coordinate, createRegistry());
+    const locations: LocKeyArray<'loc1', 'loc2'> = [
+      { kt: 'loc1', lk: 'private-owner-sentinel' },
+      { kt: 'loc2', lk: 'private-team-sentinel' }
+    ];
+    await expect(wrapped(item, { locations })).rejects.toHaveProperty('cause', failure);
+    expect(create).toHaveBeenCalledOnce();
+    expect(create).toHaveBeenCalledWith(item, { locations });
+  }
+
+  test('reports the operation without the Item, options or backend exception', async () => {
+    const { default: logger } = await import('../../src/logger');
+    vi.mocked(logger.debug).mockClear();
+    vi.mocked(logger.error).mockClear();
+    await rejectCreate({ name: 'private-record-sentinel' });
+    expect(logger.debug).toHaveBeenCalledWith('create');
+    expect(logger.error).toHaveBeenCalledExactlyOnceWith('Create operation failed');
+    for (const call of [...vi.mocked(logger.debug).mock.calls, ...vi.mocked(logger.error).mock.calls]) {
+      expect(call).toHaveLength(1);
+      expect(call[0]).not.toContain('sentinel');
+    }
+  });
+
+  test('diagnostics cannot replace the original error by serializing the Item', async () => {
+    const toJSON = vi.fn(() => { throw new Error('no diagnostic serialization'); });
+    const item = { name: 'private-record-sentinel', toJSON };
+    await rejectCreate(item);
+    expect(toJSON).not.toHaveBeenCalled();
   });
 });

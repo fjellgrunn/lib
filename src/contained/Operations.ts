@@ -51,7 +51,7 @@ export const wrapOperations = <
   registry: Registry,
 
 ): Operations<V, S, L1, L2, L3, L4, L5> => {
-  logger.debug("wrapOperations", { toWrap, options, coordinate, registry });
+  logger.debug("wrapOperations");
   const operations = wrapAbstractOperations(toWrap, options, coordinate, registry);
   return operations;
 };
