@@ -1,32 +1,26 @@
-# Integration Guide
+# Connecting @fjell/lib
 
-Guide for integrating `@fjell/lib` into larger Fjell-based systems.
+Use the verified tag for reproduction. Recheck the version in `package.json` before applying this to a newer checkout.
 
-## Where It Fits
+## Where it fits
 
-Server-side Fjell library primitives for implementation operations and processing flows.
+Put application rules at the operation boundary so the same record has consistent behavior in two callers. Keep business invariants in the application. A side effect needs an explicit retry policy and its own durability.
 
-## Recommended Integration Pattern
+The [example](usage.md) makes one point observable. The same key is in progress in one operation context and absent in the other. Each request owns its traversal markers. The first clears its marker on exit. An operation context tracks work inside one request. It provides neither cross-process coordination nor a transaction.
 
-- Use as the base abstraction when writing adapters for specific persistence engines
-- Thread operation context through all service calls for traceability
-- Compose with @fjell/core, backend libs, and @fjell/validation in service layers
+## Two connections to consider
 
-## System Composition Checklist
+| Neighbor | How the application uses it |
+| --- | --- |
+| [@fjell/registry](https://getfjell.com/registry.html?language=typescript) | Register an authorized reader for each independently resolved kind. |
+| [@fjell/lib-fs](https://getfjell.com/lib-fs.html?language=typescript) | Replace an in-memory test double with a temporary directory to check the duplicate-create boundary. |
 
-- Define package boundaries: schema/types, transport, operations, adapters, and UI.
-- Keep contracts stable by sharing @fjell/types interfaces where applicable.
-- Centralize retries/timeouts/logging around infrastructure-facing operations.
-- Validate inputs at API boundaries before invoking persistence or provider layers.
-- Add contract and integration tests for every generated workflow.
+These are design choices. The actual direct Fjell relationships in the [release manifest](https://github.com/fjellgrunn/lib/blob/cb6a7859b0146862c32c0b1639798c24035e8fd5/package.json) are listed below.
 
-## Cross-Library Pairings
+[@fjell/core](https://getfjell.com/core.html?language=typescript), [@fjell/logging](https://getfjell.com/logging.html?language=typescript), [@fjell/registry](https://getfjell.com/registry.html?language=typescript), [@fjell/types](https://getfjell.com/types.html?language=typescript), [@fjell/validation](https://getfjell.com/validation.html?language=typescript).
 
-- Pair with @fjell/types for shared contracts.
-- Pair with @fjell/validation for input and schema checks.
-- Pair with @fjell/logging for observability in integration flows.
-- Pair with storage/router/provider packages based on your runtime architecture.
+## Try the boundary in your application
 
-## Integration Example Shape
+Replay a create. Check that the original survives and a notification is issued at most once.
 
-Use this package behind an application service layer that exposes stable domain methods. Generated code should call those service methods, not raw infrastructure primitives, unless your architecture intentionally keeps infrastructure at the edge.
+Check an outcome and its side effects separately. Keep the authorization decision with the application. [Read the related chapters](https://getfjell.com/books.html#route-create) or [run the focused checks](playbooks.md).

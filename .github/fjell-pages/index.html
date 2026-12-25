@@ -15,15 +15,16 @@
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
-<script src="diagrams.js?v=4cfbca39f902c904" defer></script>
-<script src="editions.js?v=ff63c9750a55a56b" defer></script>
+<script src="links.js?v=347bfc152258bef3" defer></script>
+<script src="diagrams.js?v=73246821e0d92d3d" defer></script>
+<script src="editions.js?v=4dd3285d86f2de45" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/lib.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/lib">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
 <path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
 <main id="main">
-<header><div><div class="ey">Domain / @fjell/lib · 5.0.1</div>
+<header><div><div class="ey">Domain / @fjell/lib · 5.0.3</div>
 <h1>Lib</h1><p>Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.</p>
 <div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
 </div>
@@ -52,7 +53,7 @@
 <div class="ey">Set up a project</div><h2>Choose your language</h2>
 <p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-lib">differences between editions</a>.</p>
 <div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
-<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="lib"><!--email_off-->npm install --save-exact @fjell/lib@5.0.1<!--/email_off--></code></pre>
+<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="lib"><!--email_off-->npm install --save-exact @fjell/lib@5.0.3<!--/email_off--></code></pre>
 <p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/lib#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
 <path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="lib">fjell-lib = { git = "https://github.com/fjellgrunn/rust-lib", rev = "a312afbd9ae31ae1521e5e6417519af0c1c408ea" }</code></pre>
 <p>MemoryStore and a guarded Library. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_lib</code>.</p>
@@ -63,6 +64,25 @@
 <p><a href="https://github.com/fjellgrunn/python-lib">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
 <path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-lib/blob/de490f7139c5bb06c2ad94a1c955e20b31ee093d/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
 <path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
+<section class="band spread" id="exercise">
+<div><div class="ey">Node.js Lab / @fjell/lib</div>
+<h2>What if two requests expand player zero together?</h2><p>The same key is in progress in one operation context and absent in the other. Each request owns its traversal markers. The first clears its marker on exit.</p>
+<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/lib.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
+<div><div class="ey">Observed on Node 22 + 24</div><p><strong>Two overlapping requests tracked player 0 independently.</strong></p>
+<p>An operation context tracks work inside one request. It provides neither cross-process coordination nor a transaction.</p></div></section>
+<section class="spread" id="decision">
+<div><div class="ey">Choosing a component</div><h2>When to use Lib</h2>
+<p>Put application rules at the operation boundary so the same record has consistent behavior in two callers.</p>
+<p>Keep business invariants in the application. A side effect needs an explicit retry policy and its own durability.</p>
+<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/lib.json">For agents (JSON)</a></div></div>
+<div><div class="ey">Field Library / Create</div>
+<h2>Is it safe to repeat a create?</h2>
+<p>Replay a create. Check that the original survives and a notification is issued at most once.</p>
+<div class="links"><a href="https://getfjell.com/books.html#route-create">Read the chapters →</a><a href="https://github.com/fjellgrunn/lib/tree/cb6a7859b0146862c32c0b1639798c24035e8fd5">TypeScript v5.0.3 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
+</section>
 <section class="band"><div class="ey">Library map</div>
 <h2>What connects to Lib?</h2>
 <a href="https://getfjell.com/architecture.html#part-lib">See all the connections →</a>
