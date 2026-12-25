@@ -1,4 +1,10 @@
+[![Fjell Lib · TypeScript. Operations for your data model.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/lib.jpg)](https://getfjell.com/lib.html?language=typescript)
+
+[Field guide](https://getfjell.com/lib.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-lib) · [For agents](https://getfjell.com/agents.html)
+
 # @fjell/lib
+
+> Define the operations an application actually needs. Treat a duplicate create, a missing update and a retry as separate cases.
 
 Server-side data operations library for Fjell.
 
@@ -8,9 +14,9 @@ Server-side data operations library for Fjell.
 npm install @fjell/lib @fjell/core @fjell/registry
 ```
 
-## Current line (4.4.x)
+## Fjell 5
 
-This package is on the **4.4.x** line. Operations types are shared with `@fjell/core` where applicable; you can import `Operations` from `@fjell/lib` or related types from `@fjell/core` as needed. There is no v5 major release yet—ignore any older references to a v5 migration guide.
+The [migration guide](https://getfjell.com/v5-preview.html) lists the published libraries, supported runtimes and changes to storage behavior. Check your adapters and verify that the application resolves one copy of `@fjell/core`.
 
 ## Quick Start
 
@@ -65,7 +71,7 @@ const newUser = await userLibrary.operations.create({
 
 ## Documentation
 
-For full documentation, examples, and guides, visit the [documentation site](https://getfjell.github.io/lib).
+For full documentation, examples, and guides, visit the [documentation site](https://getfjell.com/lib.html).
 
 ## Examples
 
