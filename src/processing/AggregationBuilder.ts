@@ -35,15 +35,7 @@ export const buildAggregation = async (
   context?: OperationContext
 ) => {
 
-  // 🔍 DEBUG LOGGING: Log initial state
-  logger.debug('🔍 AggregationBuilder START', {
-    itemKeyType: item.key.kt,
-    itemKeyPk: (item.key as any).pk,
-    itemKeyFull: JSON.stringify(item.key),
-    targetKta: aggregationDefinition.kta,
-    aggregationProperty: aggregationDefinition.property,
-    cardinality: aggregationDefinition.cardinality
-  });
+  logger.debug('🔍 AggregationBuilder START');
 
   // Construct the location array for aggregation queries.
   // There are two types of aggregations:
@@ -67,29 +59,15 @@ export const buildAggregation = async (
   const targetKta = aggregationDefinition.kta;
   const targetKtaSliced = targetKta.slice(1);
   const isChildAggregation = targetKta.length > 1 && targetKtaSliced.includes(currentItemType);
-  
-  // 🔍 DEBUG LOGGING: Log detection logic
-  logger.debug('🔍 AggregationBuilder DETECTION', {
-    currentItemType,
-    targetKta,
-    targetKtaSliced,
-    includesCurrentItem: targetKtaSliced.includes(currentItemType),
-    isChildAggregation,
-    isComKeyResult: isComKey(item.key)
-  });
+
+  logger.debug('🔍 AggregationBuilder DETECTION');
 
   let location: LocKeyArray;
   if (isComKey(item.key)) {
     // TypeScript type narrowing: explicitly cast to ComKey to access .loc property
     const comKey = item.key as ComKey<string, string, string, string, string, string>;
-    
-    // 🔍 DEBUG LOGGING: Log ComKey details
-    logger.debug('🔍 AggregationBuilder COMKEY', {
-      comKeyKt: comKey.kt,
-      comKeyPk: comKey.pk,
-      comKeyLoc: JSON.stringify(comKey.loc),
-      comKeyLocLength: comKey.loc?.length || 0
-    });
+
+    logger.debug('🔍 AggregationBuilder COMKEY');
     
     if (isChildAggregation) {
       // Child aggregation: include current item as location key
@@ -98,42 +76,22 @@ export const buildAggregation = async (
         lk: comKey.pk
       };
       location = [currentItemLocKey, ...comKey.loc] as unknown as LocKeyArray;
-      
-      // 🔍 DEBUG LOGGING: Log child aggregation location construction
-      logger.debug('🔍 AggregationBuilder CHILD AGGREGATION', {
-        currentItemLocKey,
-        parentLocs: JSON.stringify(comKey.loc),
-        constructedLocation: JSON.stringify(location),
-        locationLength: location.length
-      });
+
+      logger.debug('🔍 AggregationBuilder CHILD AGGREGATION');
     } else {
       // Sibling aggregation: use parent locations only
       location = ikToLKA(comKey) as unknown as LocKeyArray;
-      
-      // 🔍 DEBUG LOGGING: Log sibling aggregation location construction
-      logger.debug('🔍 AggregationBuilder SIBLING AGGREGATION', {
-        ikToLKAResult: JSON.stringify(location),
-        locationLength: location.length
-      });
+
+      logger.debug('🔍 AggregationBuilder SIBLING AGGREGATION');
     }
   } else {
     // For primary keys, ikToLKA already returns the item as a location
     location = ikToLKA(item.key) as unknown as LocKeyArray;
-    
-    // 🔍 DEBUG LOGGING: Log primary key handling
-    logger.debug('🔍 AggregationBuilder PRIMARY KEY', {
-      ikToLKAResult: JSON.stringify(location),
-      locationLength: location.length
-    });
+
+    logger.debug('🔍 AggregationBuilder PRIMARY KEY');
   }
 
-  // 🔍 DEBUG LOGGING: Log final result before calling operation
-  logger.debug('🔍 AggregationBuilder FINAL LOCATION', {
-    finalLocation: JSON.stringify(location),
-    finalLocationLength: location.length,
-    operationType: aggregationDefinition.cardinality,
-    targetLibraryKta: aggregationDefinition.kta
-  });
+  logger.debug('🔍 AggregationBuilder FINAL LOCATION');
 
   // Get the library instance from the registry using the key type array
   const libraryInstance = registry.get(aggregationDefinition.kta as any);
@@ -149,10 +107,7 @@ export const buildAggregation = async (
     // Check if this aggregation is already cached
     if (context.cache.has(aggregationCacheKey)) {
       const cachedResult = context.cache.get(aggregationCacheKey);
-      logger.debug('Using cached aggregation result', {
-        aggregationCacheKey,
-        property: aggregationDefinition.property
-      });
+      logger.debug('Using cached aggregation result');
       item[aggregationDefinition.property] = cachedResult;
       return item;
     }

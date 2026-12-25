@@ -47,7 +47,7 @@ export const wrapFindOperation = <
     findOptions?: FindOptions
   ): Promise<FindOperationResult<V>> => {
     const locs = locations ?? [];
-    logger.debug("find", { finder, params, locations: locs, findOptions });
+    logger.debug("find");
 
     if (!finders?.[finder]) {
       const availableFinders = finders ? Object.keys(finders) : [];

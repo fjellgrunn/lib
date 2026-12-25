@@ -29,7 +29,7 @@ export const createLibrary = <
     options: Options<V, S>,
   ): Library<V, S> => {
 
-  logger.debug("createLibrary", { coordinate, operations, registry, options });
+  logger.debug("createLibrary");
 
   // Primary types use 2 type params (V, S) while abstract uses 7 (V, S, L1-L5 defaulting to never).
   // Cast through the 7-param form with never defaults to bridge the parametricity gap safely.

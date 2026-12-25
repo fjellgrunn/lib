@@ -135,22 +135,14 @@ describe('Primary Library', () => {
       );
     });
 
-    test('should log debug information with correct parameters', () => {
+    test('should log only the name of the library operation', () => {
       // Mock the debug spy
       const debugSpy = mockLoggerDebug;
 
       createLibrary(mockRegistry, mockCoordinate, mockOperations, mockOptions);
 
       expect(debugSpy).toHaveBeenCalledTimes(1);
-      expect(debugSpy).toHaveBeenCalledWith(
-        'createLibrary',
-        {
-          coordinate: mockCoordinate,
-          operations: mockOperations,
-          options: mockOptions,
-          registry: mockRegistry
-        }
-      );
+      expect(debugSpy).toHaveBeenCalledWith('createLibrary');
     });
 
     test('should extend abstract library with operations property', () => {

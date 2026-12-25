@@ -89,40 +89,40 @@ export const createOperationContext = (): OperationContext => {
 
     markInProgress(key: ItemKey): void {
       const serialized = serializeKey(key);
-      logger.debug('Marking key as in progress', { key, serialized });
+      logger.debug('Marking key as in progress');
       inProgress.add(serialized);
     },
 
     markComplete(key: ItemKey): void {
       const serialized = serializeKey(key);
-      logger.debug('Marking key as complete', { key, serialized });
+      logger.debug('Marking key as complete');
       inProgress.delete(serialized);
     },
 
     isInProgress(key: ItemKey): boolean {
       const serialized = serializeKey(key);
       const result = inProgress.has(serialized);
-      logger.debug('Checking if key is in progress', { key, serialized, result });
+      logger.debug('Checking if key is in progress');
       return result;
     },
 
     getCached(key: ItemKey): Item<any, any, any, any, any, any> | undefined {
       const serialized = serializeKey(key);
       const result = cache.get(serialized);
-      logger.debug('Getting cached item', { key, serialized, found: !!result });
+      logger.debug('Getting cached item');
       return result;
     },
 
     setCached(key: ItemKey, item: Item<any, any, any, any, any, any>): void {
       const serialized = serializeKey(key);
-      logger.debug('Caching item', { key, serialized });
+      logger.debug('Caching item');
       cache.set(serialized, item);
     },
 
     isCached(key: ItemKey): boolean {
       const serialized = serializeKey(key);
       const result = cache.has(serialized);
-      logger.debug('Checking if key is cached', { key, serialized, result });
+      logger.debug('Checking if key is cached');
       return result;
     }
   };

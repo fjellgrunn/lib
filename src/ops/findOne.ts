@@ -44,7 +44,7 @@ export const wrapFindOneOperation = <
     locations?: LocKeyArray<L1, L2, L3, L4, L5> | []
   ): Promise<V | null> => {
     const locs = locations ?? [];
-    logger.debug("findOne", { finder, params, locations: locs });
+    logger.debug("findOne");
 
     if (!finders?.[finder]) {
       const availableFinders = finders ? Object.keys(finders) : [];

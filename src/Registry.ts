@@ -24,7 +24,7 @@ export const createRegistryFactory = (): RegistryFactory => {
       throw new Error(`LibRegistryFactory can only create 'lib' type registries, got: ${type}`);
     }
 
-    logger.debug("Creating lib registry", { type, registryHub });
+    logger.debug("Creating lib registry");
 
     const baseRegistry = createBaseRegistry(type, registryHub);
 

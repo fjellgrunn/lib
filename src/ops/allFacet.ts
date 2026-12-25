@@ -42,7 +42,7 @@ export const wrapAllFacetOperation = <
     locations?: LocKeyArray<L1, L2, L3, L4, L5> | []
   ) => {
     const locs = locations ?? [];
-    logger.debug('AllFacet operation started', { allFacetKey, allFacetParams, locations: locs });
+    logger.debug('AllFacet operation started');
     
     if (!allFacets?.[allFacetKey]) {
       const availableFacets = allFacets ? Object.keys(allFacets) : [];
@@ -65,7 +65,7 @@ export const wrapAllFacetOperation = <
       () => {
         const allFacetMethod = allFacets[allFacetKey];
         const result = allFacetMethod(allFacetParams || {}, locs);
-        logger.debug('AllFacet operation completed', { allFacetKey, result });
+        logger.debug('AllFacet operation completed');
         return result;
       },
       context

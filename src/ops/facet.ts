@@ -41,7 +41,7 @@ export const wrapFacetOperation = <
     facetKey: string,
     facetParams?: Record<string, any>
   ) => {
-    logger.debug('Facet operation started', { key, facetKey, facetParams });
+    logger.debug('Facet operation started');
     
     if (!facets?.[facetKey]) {
       const availableFacets = facets ? Object.keys(facets) : [];
@@ -63,13 +63,13 @@ export const wrapFacetOperation = <
     return executeWithContext(
       async () => {
         const facetMethod = facets[facetKey];
-        logger.debug("Getting item for facet", { key });
+        logger.debug("Getting item for facet");
         const item = await toWrap.get(key);
         if (!item) {
           throw new Error(`Item not found for key: ${JSON.stringify(key)}`);
         }
         const result = facetMethod(item, facetParams || {});
-        logger.debug('Facet operation completed', { facetKey, result });
+        logger.debug('Facet operation completed');
         return result;
       },
       context

@@ -75,10 +75,7 @@ describe('LibRegistry', () => {
 
       // Verify logger was called
       const mockLoggerInstance = LibLogger.get("LibRegistry");
-      expect(mockLoggerInstance.debug).toHaveBeenCalledWith(
-        "Creating lib registry",
-        expect.objectContaining({ type: 'lib' })
-      );
+      expect(mockLoggerInstance.debug).toHaveBeenCalledWith("Creating lib registry");
     });
 
     it('should create a lib registry with registryHub when factory is called', () => {
@@ -90,10 +87,7 @@ describe('LibRegistry', () => {
 
       // Verify logger was called with registryHub
       const mockLoggerInstance = LibLogger.get("LibRegistry");
-      expect(mockLoggerInstance.debug).toHaveBeenCalledWith(
-        "Creating lib registry",
-        { type: 'lib', registryHub: mockRegistryHub }
-      );
+      expect(mockLoggerInstance.debug).toHaveBeenCalledWith("Creating lib registry");
     });
 
     it('should throw error when factory is called with invalid type', () => {
@@ -220,22 +214,16 @@ describe('LibRegistry', () => {
       const mockLoggerInstance = LibLogger.get("LibRegistry");
       factory('lib');
 
-      expect(mockLoggerInstance.debug).toHaveBeenCalledWith(
-        "Creating lib registry",
-        expect.objectContaining({ type: 'lib' })
-      );
+      expect(mockLoggerInstance.debug).toHaveBeenCalledWith("Creating lib registry");
     });
 
-    it('should log with registryHub when provided', () => {
+    it('keeps the registry hub out of diagnostics', () => {
       const factory = createRegistryFactory();
       const mockLoggerInstance = LibLogger.get("LibRegistry");
       const mockHub = { name: 'test-hub' } as any;
       factory('lib', mockHub);
 
-      expect(mockLoggerInstance.debug).toHaveBeenCalledWith(
-        "Creating lib registry",
-        { type: 'lib', registryHub: mockHub }
-      );
+      expect(mockLoggerInstance.debug).toHaveBeenCalledWith("Creating lib registry");
     });
   });
 });

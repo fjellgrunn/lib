@@ -153,11 +153,7 @@ describe('wrapAllActionOperation', () => {
 
       await wrappedAllAction(actionKey, actionParams, locations);
 
-      expect(mockLoggerDebug).toHaveBeenCalledWith('AllAction operation started', {
-        allActionKey: actionKey,
-        allActionParams: actionParams,
-        locations: locations,
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('AllAction operation started');
     });
 
     it('should handle complex action parameters including arrays and dates', async () => {
@@ -181,11 +177,7 @@ describe('wrapAllActionOperation', () => {
        
       expect(mockActionMethod).toHaveBeenCalledWith(actionParams, []);
       expect(result).toEqual([expectedResult, affectedItems]);
-      expect(mockLoggerDebug).toHaveBeenCalledWith('AllAction operation started', {
-        allActionKey: actionKey,
-        allActionParams: actionParams,
-        locations: [],
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('AllAction operation started');
     });
 
     it('should propagate errors from the action method', async () => {
@@ -213,11 +205,7 @@ describe('wrapAllActionOperation', () => {
         // Expected to throw
       }
 
-      expect(mockLoggerDebug).toHaveBeenCalledWith('AllAction operation started', {
-        allActionKey: actionKey,
-        allActionParams: actionParams,
-        locations: [],
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('AllAction operation started');
     });
 
     it('should throw error when allAction is not found in definition', async () => {
@@ -336,7 +324,7 @@ describe('wrapAllActionOperation', () => {
       }
     });
 
-    it('should log comprehensive error details with database constraint', async () => {
+    it('keeps database constraint details on the original error and out of logs', async () => {
       const actionKey = 'testAction';
       const errorWithConstraint = new Error('Constraint violation') as any;
       errorWithConstraint.code = 'ER_DUP_ENTRY';
@@ -345,19 +333,13 @@ describe('wrapAllActionOperation', () => {
 
       mockActionMethod.mockRejectedValue(errorWithConstraint);
 
-      await expect(wrappedAllAction(actionKey, {})).rejects.toThrow('Constraint violation');
-      expect(mockLoggerError).toHaveBeenCalledWith(
-        'AllAction "testAction" failed',
-        expect.objectContaining({
-          message: 'Constraint violation',
-          code: 'ER_DUP_ENTRY',
-          constraint: 'unique_name',
-          detail: 'Duplicate key value violates unique constraint'
-        })
-      );
+      const promise = wrappedAllAction(actionKey, {});
+      await expect(promise).rejects.toThrow('Constraint violation');
+      await expect(promise).rejects.toBe(errorWithConstraint);
+      expect(mockLoggerError).toHaveBeenCalledExactlyOnceWith('AllAction failed');
     });
 
-    it('should log error details with Sequelize validation errors', async () => {
+    it('preserves the Sequelize error without logging validation inputs', async () => {
       const actionKey = 'testAction';
       const validationError = new Error('Validation failed') as any;
       validationError.name = 'SequelizeValidationError';
@@ -368,17 +350,10 @@ describe('wrapAllActionOperation', () => {
 
       mockActionMethod.mockRejectedValue(validationError);
 
-      await expect(wrappedAllAction(actionKey, {})).rejects.toThrow('Validation failed');
-      expect(mockLoggerError).toHaveBeenCalledWith(
-        'AllAction "testAction" failed',
-        expect.objectContaining({
-          name: 'SequelizeValidationError',
-          validationErrors: [
-            { message: 'Name is required', type: 'notNull', path: 'name' },
-            { message: 'Email is invalid', type: 'isEmail', path: 'email' }
-          ]
-        })
-      );
+      const promise = wrappedAllAction(actionKey, {});
+      await expect(promise).rejects.toThrow('Validation failed');
+      await expect(promise).rejects.toBe(validationError);
+      expect(mockLoggerError).toHaveBeenCalledExactlyOnceWith('AllAction failed');
     });
   });
 });

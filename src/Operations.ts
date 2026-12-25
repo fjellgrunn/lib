@@ -71,12 +71,7 @@ export const wrapOperations = <
   coordinate: Coordinate<S, L1, L2, L3, L4, L5>,
   registry: Registry,
 ): Operations<V, S, L1, L2, L3, L4, L5> => {
-  logger.default('🔗 [LIB] Wrapping operations with hooks and validation', {
-    coordinate: coordinate.kta,
-    hasHooks: !!options.hooks,
-    hasValidators: !!options.validators,
-    toWrapType: toWrap.constructor?.name || 'Unknown'
-  });
+  logger.default('🔗 [LIB] Wrapping operations with hooks and validation');
 
   const operations = {} as Operations<V, S, L1, L2, L3, L4, L5>;
 
@@ -108,10 +103,7 @@ export const wrapOperations = <
   operations.allActions = { ...(toWrap.allActions || {}), ...(options.allActions || {}) };
   operations.allFacets = { ...(toWrap.allFacets || {}), ...(options.allFacets || {}) };
 
-  logger.default('🔗 [LIB] Operations wrapping completed', {
-    coordinate: coordinate.kta,
-    wrappedOperations: Object.keys(operations)
-  });
+  logger.default('🔗 [LIB] Operations wrapping completed');
 
   return operations;
 };
@@ -128,7 +120,7 @@ export const createReadOnlyOperations = <
   toWrap: Operations<V, S, L1, L2, L3, L4, L5>,
 ): Operations<V, S, L1, L2, L3, L4, L5> => {
 
-  logger.debug("createReadOnlyOperations", { toWrap });
+  logger.debug("createReadOnlyOperations");
   const create = async (
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     item: Partial<Item<S, L1, L2, L3, L4, L5>>,

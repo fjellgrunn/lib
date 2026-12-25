@@ -36,7 +36,7 @@ export const createLibraryFactory = <
     options: Options<V, S, L1, L2, L3, L4, L5>
   ): BaseInstanceFactory<S, L1, L2, L3, L4, L5> => {
   return (coordinate: Coordinate<S, L1, L2, L3, L4, L5>, context: { registry: Registry, registryHub?: RegistryHub }) => {
-    logger.debug("Creating lib instance", { coordinate, registry: context.registry, operations, options });
+    logger.debug("Creating lib instance");
 
     return createLibrary(context.registry, coordinate, operations, options) as Library<V, S, L1, L2, L3, L4, L5>;
   };

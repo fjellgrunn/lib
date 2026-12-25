@@ -144,11 +144,7 @@ describe('wrapActionOperation', () => {
 
       await wrappedAction(testKey, actionKey, actionParams);
 
-      expect(mockLoggerDebug).toHaveBeenCalledWith('Action operation started', {
-        key: testKey,
-        actionKey,
-        actionParams,
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('Action operation started');
     });
 
     it('should return the action result after successful execution', async () => {
@@ -200,11 +196,7 @@ describe('wrapActionOperation', () => {
       expect(mockOperations.get).toHaveBeenCalledWith(testKey);
       expect(mockActionMethod).toHaveBeenCalledWith(testItem, actionParams);
       expect(result).toEqual([actionResult, affectedItems]);
-      expect(mockLoggerDebug).toHaveBeenCalledWith('Action operation started', {
-        key: testKey,
-        actionKey,
-        actionParams,
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('Action operation started');
     });
 
     it('should propagate errors from the wrapped action operation', async () => {
@@ -245,11 +237,7 @@ describe('wrapActionOperation', () => {
         // Expected to throw
       }
 
-      expect(mockLoggerDebug).toHaveBeenCalledWith('Action operation started', {
-        key: testKey,
-        actionKey,
-        actionParams,
-      });
+      expect(mockLoggerDebug).toHaveBeenCalledWith('Action operation started');
     });
 
     it('should propagate errors when action method fails', async () => {
@@ -309,7 +297,7 @@ describe('wrapActionOperation', () => {
       expect(mockOperations.action).not.toHaveBeenCalled();
     });
 
-    it('should log comprehensive error details with database constraint', async () => {
+    it('keeps database constraint details on the original error and out of logs', async () => {
       const testKey: ComKey<'test', 'level1'> = {
         kt: 'test',
         pk: 'test-id',
@@ -325,19 +313,13 @@ describe('wrapActionOperation', () => {
       (mockOperations.get as MockedFunction<any>).mockResolvedValue(testItem);
       mockActionMethod.mockRejectedValue(errorWithConstraint);
 
-      await expect(wrappedAction(testKey, actionKey, {})).rejects.toThrow('Constraint violation');
-      expect(mockLoggerError).toHaveBeenCalledWith(
-        'Action "testAction" failed',
-        expect.objectContaining({
-          message: 'Constraint violation',
-          code: 'ER_DUP_ENTRY',
-          constraint: 'unique_name',
-          detail: 'Duplicate key value violates unique constraint'
-        })
-      );
+      const promise = wrappedAction(testKey, actionKey, {});
+      await expect(promise).rejects.toThrow('Constraint violation');
+      await expect(promise).rejects.toBe(errorWithConstraint);
+      expect(mockLoggerError).toHaveBeenCalledExactlyOnceWith('Action failed');
     });
 
-    it('should log error details with Sequelize validation errors', async () => {
+    it('preserves the Sequelize error without logging validation inputs', async () => {
       const testKey: ComKey<'test', 'level1'> = {
         kt: 'test',
         pk: 'test-id',
@@ -355,17 +337,10 @@ describe('wrapActionOperation', () => {
       (mockOperations.get as MockedFunction<any>).mockResolvedValue(testItem);
       mockActionMethod.mockRejectedValue(validationError);
 
-      await expect(wrappedAction(testKey, actionKey, {})).rejects.toThrow('Validation failed');
-      expect(mockLoggerError).toHaveBeenCalledWith(
-        'Action "testAction" failed',
-        expect.objectContaining({
-          name: 'SequelizeValidationError',
-          validationErrors: [
-            { message: 'Name is required', type: 'notNull', path: 'name' },
-            { message: 'Email is invalid', type: 'isEmail', path: 'email' }
-          ]
-        })
-      );
+      const promise = wrappedAction(testKey, actionKey, {});
+      await expect(promise).rejects.toThrow('Validation failed');
+      await expect(promise).rejects.toBe(validationError);
+      expect(mockLoggerError).toHaveBeenCalledExactlyOnceWith('Action failed');
     });
   });
 });

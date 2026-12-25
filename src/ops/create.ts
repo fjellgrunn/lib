@@ -50,7 +50,7 @@ export const wrapCreateOperation = <
     }
   ): Promise<V> => {
     try {
-      logger.debug("create", { item, createOptions });
+      logger.debug("create");
 
       // Validate create options
       if (createOptions) {
@@ -83,7 +83,7 @@ export const wrapCreateOperation = <
 
       createdItem = await runPostCreateHook(createdItem);
 
-      logger.debug("Create operation completed successfully", { createdItem });
+      logger.debug("Create operation completed successfully");
       return createdItem;
     } catch (error: any) {
       // If it is a CreateValidationError, throw it directly
@@ -91,20 +91,8 @@ export const wrapCreateOperation = <
         throw error;
       }
       
-      // Log structured error information
-      logger.error('Create operation failed', {
-        component: 'lib',
-        operation: 'create',
-        itemType: coordinate.kta[0],
-        itemData: JSON.stringify(item),
-        createOptions: JSON.stringify(createOptions),
-        errorType: error?.constructor?.name || typeof error,
-        errorMessage: error?.message,
-        errorCode: error?.errorInfo?.code || error?.code,
-        suggestion: 'Check validation rules, required fields, unique constraints, and hooks implementation',
-        coordinate: JSON.stringify(coordinate),
-        stack: error?.stack
-      });
+      // Diagnostic serialization can expose records and mask the original failure.
+      logger.error('Create operation failed');
       
       throw new Error((error as Error).message, { cause: error });
     }
@@ -127,18 +115,7 @@ export const wrapCreateOperation = <
       try {
         itemToCreate = await libOptions.hooks.preCreate(itemToCreate, options);
       } catch (error: any) {
-        logger.error('preCreate hook failed', {
-          component: 'lib',
-          operation: 'create',
-          hook: 'preCreate',
-          itemType: coordinate.kta[0],
-          itemData: JSON.stringify(item),
-          errorType: error?.constructor?.name,
-          errorMessage: error?.message,
-          suggestion: 'Check preCreate hook implementation for errors',
-          coordinate: JSON.stringify(coordinate),
-          stack: error?.stack
-        });
+        logger.error('preCreate hook failed');
         throw new HookError(
           'Error in preCreate',
           'create',
