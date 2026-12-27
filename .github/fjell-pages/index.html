@@ -3,36 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3636">
-<meta name="description" content="Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.">
-<meta property="og:title" content="Fjell Lib">
+<meta name="theme-color" content="#103937">
+<meta name="description" content="Combines storage operations with application validation, hooks and operation context. Use the same rules when more than one service or route reads and writes an Item.">
+<meta property="og:title" content="@fjell/lib · Define read and write operations">
 <meta property="og:image" content="https://fjellgrunn.github.io/lib/lib.webp">
 <meta property="og:image:alt" content="A waterwheel turns beside a red timber mill">
-<title>Lib · Fjell</title>
+<title>@fjell/lib · Define read and write operations · Fjell</title>
 <link rel="canonical" href="https://getfjell.com/lib.html">
 <link rel="icon" href="fjell.svg">
-<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="library.css?v=9fe5e80d341156c5">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
-<script src="links.js?v=347bfc152258bef3" defer></script>
+<script src="links.js?v=37220277795cd688" defer></script>
 <script src="diagrams.js?v=73246821e0d92d3d" defer></script>
-<script src="editions.js?v=4dd3285d86f2de45" defer></script>
+<script src="editions.js?v=29bcd4b8e77cf7ee" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/lib.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/lib">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<nav aria-label="Documentation">
+<a class="brand" href="https://getfjell.com/"><img alt="" width="36" height="36" src="fjell.svg">Fjell</a>
+<a class="optional" href="https://getfjell.com/getting-started.html">Get started</a>
+<a class="optional" href="https://getfjell.com/components.html">Libraries</a>
+<a href="https://getfjell.com/lib.html">Full guide</a>
+<a href="https://github.com/fjellgrunn/lib">GitHub</a>
+</nav>
 <main id="main">
-<header><div><div class="ey">Domain / @fjell/lib · 5.0.3</div>
-<h1>Lib</h1><p>Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.</p>
-<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
-</div>
-<figure class="cover"><img class="print" src="lib.webp" width="758" height="502" alt="A waterwheel turns beside a red timber mill" fetchpriority="high"><figcaption><b>FIG. 06</b> Domain operations</figcaption></figure>
+<div class="intro">
+<header>
+<div class="ey">Domain · 5.0.4</div>
+<h1>@fjell/lib</h1>
+<p class="lead">Combines storage operations with application validation, hooks and operation context. Use the same rules when more than one service or route reads and writes an Item.</p>
+<p>An update may permit changes to a category while preserving the original amount. Apply that rule to the authoritative Item. If the rule depends on a previous read, check the write condition in storage.</p>
+<div class="actions"><a class="primary" href="#exercise">Run the example</a><a href="#diagram">View the diagram</a></div>
 </header>
+<section class="setup" id="setup" aria-labelledby="install-title">
+<h2 id="install-title">Installation</h2>
+<div class="case-switch" role="group" aria-label="Choose a language" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="python" aria-controls="edition-python">Python</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button></div>
+<div class="edition" id="edition-typescript"><h3 class="static-label">TypeScript</h3>
+<div class="release"><strong>@fjell/lib</strong><span><a href="https://www.npmjs.com/package/@fjell/lib/v/5.0.4">npm · 5.0.4</a></span></div>
+<pre class="wrap" tabindex="0" aria-label="TypeScript setup"><code>npm install --save-exact @fjell/lib@5.0.4</code></pre>
+<p>Use Node.js 22.14+ or 24 with npm.</p>
+<h3>Public API</h3><div class="api"><code>createLibrary</code><code>createLibraryFactory</code><code>createOperationContext</code></div>
+<p><a href="https://github.com/fjellgrunn/lib/tree/cf468d794f49b43937f4757510bfb66f3920a7d0">Versioned source</a> · <a href="https://getfjell.com/lib.html?language=typescript#reference-check">TypeScript tests</a></p>
+</div>
+<div class="edition" id="edition-python"><h3 class="static-label">Python</h3>
+<div class="release"><strong>fjell-lib</strong><span>Source preview · de490f713</span></div>
+<pre class="wrap" tabindex="0" aria-label="Python setup"><code>python -m pip install &#x27;fjell-lib @ git+https://github.com/fjellgrunn/python-lib@de490f7139c5bb06c2ad94a1c955e20b31ee093d&#x27;</code></pre>
+<p>Use Python 3.11 or later with Git in a virtual environment.</p><p>Store Items in memory or apply a domain policy to a Store. Conditional changes check the original Item before replacing or removing it.</p>
+<h3>Public API</h3><div class="api"><code>MemoryStore</code><code>Library</code></div>
+<p><a href="https://github.com/fjellgrunn/python-lib/tree/de490f7139c5bb06c2ad94a1c955e20b31ee093d">Versioned source</a> · <a href="https://getfjell.com/lib.html?language=python#reference-check">Python tests</a></p>
+</div>
+<div class="edition" id="edition-rust"><h3 class="static-label">Rust</h3>
+<div class="release"><strong>fjell-lib</strong><span>Source preview · a312afbd9</span></div>
+<pre class="wrap" tabindex="0" aria-label="Rust setup"><code>fjell-lib = { git = &quot;https://github.com/fjellgrunn/rust-lib&quot;, rev = &quot;a312afbd9ae31ae1521e5e6417519af0c1c408ea&quot; }</code></pre>
+<p>Add this entry to <code>[dependencies]</code> in Cargo.toml. Use Rust 1.89 or later and Git.</p><p>Store Items in memory or apply a domain policy to a Store. Conditional changes check the original Item before replacing or removing it.</p>
+<h3>Public API</h3><div class="api"><code>MemoryStore</code><code>Library</code></div>
+<p><a href="https://github.com/fjellgrunn/rust-lib/tree/a312afbd9ae31ae1521e5e6417519af0c1c408ea">Versioned source</a> · <a href="https://getfjell.com/lib.html?language=rust#reference-check">Rust tests</a></p>
+</div>
+</section>
+</div>
+<section class="example" id="exercise" aria-labelledby="exercise-title">
+<div>
+<div class="ey">Node.js example</div>
+<h2 id="exercise-title">Track an operation by its complete key</h2>
+<p>Track a nested operation in one request context. Clear it in a finally block. This flag is local to the context and cannot lock a database row.</p>
+<p>In an empty directory, <a href="lib.mjs" download>save lib.mjs</a>. Run these commands with Node.js 22.14+ or 24.</p>
+<h3>Install and run</h3>
+<pre class="wrap" tabindex="0" aria-label="Install and run"><code>npm install --save-exact @fjell/lib@5.0.4
+node lib.mjs</code></pre>
+<h3>Expected output</h3>
+<pre class="wrap output" tabindex="0" aria-label="Expected output"><code>true false
+false</code></pre>
+</div>
+<div>
+<div class="source-head"><code>lib.mjs</code><a href="lib.mjs" download>Download source</a></div>
+<pre class="wrap" tabindex="0" aria-label="Example program"><code>import { createOperationContext } from &quot;@fjell/lib&quot;;
+
+const context = createOperationContext();
+const key = { kt: &quot;account&quot;, pk: 0 };
+context.markInProgress(key);
+try {
+  console.log(context.isInProgress(key), context.isInProgress({ ...key, pk: 1 }));
+} finally {
+  context.markComplete(key);
+}
+console.log(context.isInProgress(key));
+</code></pre>
+</div>
+</section>
 <section class="operation-chart" id="diagram" data-flow="lib" aria-labelledby="flow-title-lib">
 <div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-lib">All diagrams →</a></div>
-<h2 id="flow-title-lib">Can a customer edit this field?</h2>
+<h2 id="flow-title-lib">Field-level write policies</h2>
 <div class="case-switch" role="group" aria-label="Compare outcomes for domain operations" hidden><button type="button" data-show="category" aria-controls="lib-category">Category</button><button type="button" data-show="posted-amount" aria-controls="lib-posted-amount">Posted amount</button></div>
 <div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="category" id="lib-category">
 
@@ -44,50 +105,17 @@
 <figcaption><b>Posted amount</b> This ledger treats posted amounts as immutable. Reject the change in the domain operation so every route enforces the same rule.</figcaption>
 </figure></div>
 </section>
-<section class="spread">
-<div><div class="ey">In an application</div><h2>Decide what a write means</h2><p>An account owner may recategorize an entry while a posted amount stays immutable. Express that policy once in the domain operation. Let a selected adapter execute the write and use a transaction or a revision check when the policy depends on an earlier read.</p></div>
-<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Submit a valid edit and a stale edit. Read back the winner. Retry a create and verify that side effects such as notifications run only once.</p>
-<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
-</section>
-<section id="setup" class="setup band">
-<div class="ey">Set up a project</div><h2>Choose your language</h2>
-<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-lib">differences between editions</a>.</p>
-<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
-<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="lib"><!--email_off-->npm install --save-exact @fjell/lib@5.0.3<!--/email_off--></code></pre>
-<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/lib#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="lib">fjell-lib = { git = "https://github.com/fjellgrunn/rust-lib", rev = "a312afbd9ae31ae1521e5e6417519af0c1c408ea" }</code></pre>
-<p>MemoryStore and a guarded Library. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_lib</code>.</p>
-<p><a href="https://github.com/fjellgrunn/rust-lib">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-lib/blob/a312afbd9ae31ae1521e5e6417519af0c1c408ea/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="lib"><!--email_off-->python -m pip install 'fjell-lib @ git+https://github.com/fjellgrunn/python-lib@de490f7139c5bb06c2ad94a1c955e20b31ee093d'<!--/email_off--></code></pre>
-<p>MemoryStore and a guarded Library. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_lib</code>.</p>
-<p><a href="https://github.com/fjellgrunn/python-lib">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-lib/blob/de490f7139c5bb06c2ad94a1c955e20b31ee093d/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
-<section class="band spread" id="exercise">
-<div><div class="ey">Node.js Lab / @fjell/lib</div>
-<h2>What if two requests expand player zero together?</h2><p>The same key is in progress in one operation context and absent in the other. Each request owns its traversal markers. The first clears its marker on exit.</p>
-<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/lib.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-<div><div class="ey">Observed on Node 22 + 24</div><p><strong>Two overlapping requests tracked player 0 independently.</strong></p>
-<p>An operation context tracks work inside one request. It provides neither cross-process coordination nor a transaction.</p></div></section>
-<section class="spread" id="decision">
-<div><div class="ey">Choosing a component</div><h2>When to use Lib</h2>
-<p>Put application rules at the operation boundary so the same record has consistent behavior in two callers.</p>
-<p>Keep business invariants in the application. A side effect needs an explicit retry policy and its own durability.</p>
-<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/lib.json">For agents (JSON)</a></div></div>
-<div><div class="ey">Field Library / Create</div>
-<h2>Is it safe to repeat a create?</h2>
-<p>Replay a create. Check that the original survives and a notification is issued at most once.</p>
-<div class="links"><a href="https://getfjell.com/books.html#route-create">Read the chapters →</a><a href="https://github.com/fjellgrunn/lib/tree/cb6a7859b0146862c32c0b1639798c24035e8fd5">TypeScript v5.0.3 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-</section>
-<section class="band"><div class="ey">Library map</div>
-<h2>What connects to Lib?</h2>
-<a href="https://getfjell.com/architecture.html#part-lib">See all the connections →</a>
-<div class="near"><a href="https://getfjell.com/express-router.html"><img class="print" src="express-router.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Express Router →</strong><span>Maps collection and Item routes onto server operations in Express.</span></a><a href="https://getfjell.com/registry.html"><img class="print" src="registry.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Registry →</strong><span>Connects configured instances by coordinate so related operations can find the right library.</span></a><a href="https://getfjell.com/lib-sequelize.html"><img class="print" src="lib-sequelize.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Sequelize →</strong><span>Implements Fjell library operations using Sequelize models and associations.</span></a></div>
+<section class="notes" id="decision">
+<div><h2>Define read and write operations</h2>
+<p>A validation hook can reject an invalid change. Concurrent writes still need a transaction or a conditional operation in the adapter.</p>
+<h3>What to verify</h3><p>Submit a permitted category change and a forbidden amount change. Inspect the stored record after each request. Verify that a competing update cannot silently overwrite a more recent change.</p>
+<p><a href="https://getfjell.com/lib.html#reference-check">Implementation checks</a> · <a href="https://getfjell.com/agents.html#guide-lib">API guide for agents</a></p>
+</div>
+<div><h2>Related libraries</h2><ul><li><a href="https://getfjell.com/express-router.html">Route parameters and authorization</a></li><li><a href="https://getfjell.com/registry.html">Resolve an operation by coordinate</a></li><li><a href="https://getfjell.com/lib-sequelize.html">Map an Item to SQL</a></li><li><a href="https://getfjell.com/lib-firestore.html">Document paths and write conditions</a></li><li><a href="https://getfjell.com/lib-fs.html">File layout and writer coordination</a></li><li><a href="https://getfjell.com/lib-gcs.html">Object names and conditional writes</a></li></ul>
+<p><a href="https://getfjell.com/architecture.html#part-lib">Dependencies</a> · <a href="https://getfjell.com/navigator.html#choose">Compare adapters</a></p>
+</div>
 </section>
 </main>
-<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
-</body></html>
+<footer><a href="https://getfjell.com/items.html">Items and keys</a><a href="https://getfjell.com/storage.html">Storage adapters</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/example-node.html#case-lib">Node.js Lab</a><a href="https://getfjell.com/agents/lib.json">API metadata (JSON)</a></footer>
+</body>
+</html>
